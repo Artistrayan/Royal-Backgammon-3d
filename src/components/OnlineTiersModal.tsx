@@ -1,5 +1,5 @@
 import React from 'react';
-import palaceNightStageBg from '../assets/images/royal_palace_night_stage_1792268375096.jpg';
+import palaceNightStageBg from '../assets/images/card_play_gold_lion_sun_1792320293012.jpg';
 import { ONLINE_TIERS, OnlineTier } from '../network/multiplayerTypes';
 import { RoyalCrownIcon, WalletIcon } from './RoyalIcons';
 
@@ -26,7 +26,7 @@ export function OnlineTiersModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center p-0 bg-[#020611]/90 sm:items-center sm:p-4 backdrop-blur-sm animate-fade-in">
-      <img src={palaceNightStageBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35" />
+      <img src={palaceNightStageBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50" />
       <div className="pointer-events-none absolute inset-0 bg-[#020611]/90" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(203,161,75,.18),transparent_55%)]" />
       <div className="relative flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col rounded-none border-0 border-[#d7b66d]/55 bg-gradient-to-b from-[#101b2d]/98 via-[#080f1c]/98 to-[#030812]/98 p-4 text-[#e8dfd0] shadow-[0_24px_90px_rgba(0,0,0,.72),inset_0_1px_0_rgba(255,225,160,.14)] backdrop-blur-2xl overflow-hidden sm:h-[min(94dvh,920px)] sm:max-h-[94dvh] sm:max-w-[min(96vw,760px)] sm:rounded-[26px] sm:border sm:p-5">
@@ -98,7 +98,7 @@ export function OnlineTiersModal({
         </div>
 
         {/* 5 Tiers Cards List */}
-        <div className="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[360px]">
+        <div className="flex-1 overflow-y-auto space-y-3 pr-1 max-h-[min(58dvh,560px)]">
           {ONLINE_TIERS.map((tier) => {
             const isLevelEligible =
               playerLevel >= tier.minLevel &&
@@ -108,13 +108,13 @@ export function OnlineTiersModal({
             return (
               <div
                 key={tier.id}
-                className={`relative rounded-lg border p-3 transition-all ${
+                className={`relative overflow-hidden rounded-[18px] border p-3.5 shadow-[0_12px_30px_rgba(0,0,0,.32)] transition-all ${
                   isLevelEligible
-                    ? 'border-[#c8a668]/50 bg-gradient-to-r from-[#081e13] to-[#04120a] hover:border-[#f5dca8]'
-                    : 'border-[#444]/40 bg-[#040e08]/60 opacity-85'
+                    ? 'border-[#c8a668]/55 bg-[linear-gradient(100deg,rgba(5,18,16,.96),rgba(7,16,27,.88))] hover:border-[#f5dca8]'
+                    : 'border-[#444]/40 bg-[#040e08]/75 opacity-80'
                 }`}
               >
-                <div className="flex items-center justify-between gap-3">
+                <span className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full border border-[#d7b66d]/10 bg-[#d7b66d]/[.04] shadow-[0_0_35px_rgba(215,182,109,.08)]" /><div className="relative flex items-center justify-between gap-3">
                   {/* Left Tier Badge & Names */}
                   <div className="flex items-center gap-3 min-w-0">
                     <div
@@ -134,7 +134,7 @@ export function OnlineTiersModal({
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <h3 className="font-cinzel text-[10.5px] font-bold text-[#f5dca8] truncate">
+                        <h3 className="font-cinzel text-[12px] font-bold text-[#f5dca8] truncate">
                           {tier.name}
                         </h3>
                         <span className="font-cinzel text-[7.5px] px-1.5 py-0.2 rounded bg-[#020d07] border border-[#c8a668]/30 text-[#e8d5b0]">
@@ -146,7 +146,7 @@ export function OnlineTiersModal({
                           </span>
                         )}
                       </div>
-                      <p className="font-cormorant text-[9.5px] text-[#a39e93] leading-tight mt-0.5">
+                      <p className="font-cormorant text-[10px] text-[#a39e93] leading-tight mt-0.5">
                         Levels {tier.minLevel} – {tier.maxLevel === 999 ? '∞' : tier.maxLevel}{' '}
                         • Prize: <span className="text-[#d9b96f] font-semibold">{tier.prizePoolUsdt} USDT</span>
                       </p>
