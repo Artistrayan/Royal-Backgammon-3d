@@ -6,6 +6,7 @@ import tournamentCardImage from '../assets/images/card_tournaments_silver_lion_s
 import friendsCardImage from '../assets/images/card_friends_emerald_lion_sun_1792320329436.jpg';
 import specialCardImage from '../assets/images/card_special_ruby_lion_sun_1792325826121.jpg';
 import boardCardImage from '../assets/images/board_open_exact_walnut_lion_sun_1792324299531.jpg';
+import homeBoardImage from '../assets/images/board_closed_exact_matching_lid_1792324316682.jpg';
 import { royalSound } from '../libgdx/Gdx3DEngine';
 import { triggerTelegramHaptic } from '../telegram/telegramMiniApp';
 
@@ -105,12 +106,13 @@ export function RoyalBackgammonHomeLobby({
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <button type="button" onClick={() => { setPage('backgammon'); run(() => {}); }}
-                className="group relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-3xl border border-[#e0bd70]/45 bg-[linear-gradient(145deg,#47351b,#111b22_62%,#07101b)] p-5 text-left shadow-[0_18px_50px_rgba(0,0,0,.42)] transition hover:-translate-y-1 hover:border-[#f0d58f] sm:min-h-[270px]">
-                <div className="pointer-events-none absolute -right-8 -top-10 h-48 w-48 rounded-full border border-[#f1d18a]/15 bg-[#d6a94e]/10 shadow-[0_0_65px_rgba(210,165,70,.15)]" />
-                <div className="relative mb-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#e8c779]/40 bg-black/25 text-3xl text-[#f5d991]">♟</div>
-                <span className="relative text-xl font-black tracking-[.1em] text-[#fff0ce]">BACKGAMMON</span>
-                <span className="relative mt-1 text-xs text-[#d8c49c]">Online matches, AI practice and tournaments</span>
-                <span className="relative mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f1d18a]">Enter game <span>→</span></span>
+                className="group relative flex min-h-[240px] flex-col justify-end overflow-hidden rounded-[28px] border border-[#e0bd70]/55 bg-[#07111b] p-5 text-left shadow-[0_22px_60px_rgba(0,0,0,.55)] transition hover:-translate-y-1 hover:border-[#f0d58f] sm:min-h-[300px]">
+                <img src={homeBoardImage} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span className="absolute inset-0 bg-gradient-to-t from-[#030811] via-[#030811]/20 to-[#030811]/10" />
+                <span className="absolute inset-3 rounded-[22px] border border-white/20" />
+                <span className="relative mb-auto self-start rounded-full border border-[#f1d18a]/45 bg-black/35 px-3 py-1 font-cinzel text-[8px] font-bold tracking-[.24em] text-[#f5d991] backdrop-blur-md">ROYAL TABLE</span>
+                <span className="relative font-cinzel text-2xl font-black tracking-[.1em] text-[#fff0ce] drop-shadow-lg">BACKGAMMON</span>
+                <span className="relative mt-3 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#f1d18a]">ENTER <span className="text-lg">↗</span></span>
               </button>
 
               <div aria-disabled="true" className="relative flex min-h-[220px] flex-col justify-end overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(145deg,#26313b,#111923_65%,#080e17)] p-5 opacity-75 sm:min-h-[270px]">
