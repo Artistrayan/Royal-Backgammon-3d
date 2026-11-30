@@ -1,5 +1,8 @@
 import React from 'react';
 import { GAME_VARIANTS, GameVariantId } from '../engine/gameRules';
+import classicBoardArt from '../assets/images/board_open_exact_walnut_lion_sun_1792324299531.jpg';
+import nardeBoardArt from '../assets/images/board_imperial_emerald_walnut_1791747690118.jpg';
+import hyperBoardArt from '../assets/images/card_special_ruby_lion_sun_1792325826121.jpg';
 
 interface GameVariantsModalProps {
   isOpen: boolean;
@@ -15,6 +18,7 @@ const VARIANT_PRESENTATION: Record<GameVariantId, {
   accent: string;
   glow: string;
   icon: 'classic' | 'long' | 'hyper';
+  image: string;
 }> = {
   standard: {
     eyebrow: 'THE ORIGINAL',
@@ -22,7 +26,7 @@ const VARIANT_PRESENTATION: Record<GameVariantId, {
     pace: 'STRATEGIC',
     accent: '#e6c47d',
     glow: 'rgba(230,196,125,.16)',
-    icon: 'classic',
+    icon: 'classic', image: classicBoardArt,
   },
   narde: {
     eyebrow: 'THE LONG GAME',
@@ -30,7 +34,7 @@ const VARIANT_PRESENTATION: Record<GameVariantId, {
     pace: 'TACTICAL',
     accent: '#78d8c7',
     glow: 'rgba(120,216,199,.15)',
-    icon: 'long',
+    icon: 'long', image: nardeBoardArt,
   },
   hypergammon: {
     eyebrow: 'THE FAST GAME',
@@ -38,7 +42,7 @@ const VARIANT_PRESENTATION: Record<GameVariantId, {
     pace: 'HIGH SPEED',
     accent: '#e68c9a',
     glow: 'rgba(230,140,154,.16)',
-    icon: 'hyper',
+    icon: 'hyper', image: hyperBoardArt,
   },
 };
 
@@ -93,7 +97,7 @@ export function GameVariantsModal({
           </div>
           <div className="mt-4 flex items-center gap-2">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c7a76d]/45 to-transparent" />
-            <span className="font-cinzel text-[7px] tracking-[.28em] text-[#8b96a5]">THREE WAYS TO PLAY</span>
+            <span className="font-cinzel text-[7px] tracking-[.28em] text-[#8b96a5]">SELECT AN EDITION</span>
             <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#c7a76d]/45 to-transparent" />
           </div>
         </header>
@@ -116,8 +120,8 @@ export function GameVariantsModal({
               >
                 <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full blur-3xl transition-opacity" style={{ background: view.glow, opacity: active ? 1 : .55 }} />
                 <div className="relative flex h-[104px] w-[104px] shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-[#07101c]/80 sm:h-auto sm:w-full sm:aspect-[1.45/1]" style={{ borderColor: view.accent + '45', boxShadow: `inset 0 0 36px ${view.glow}` }}>
-                  <div className="absolute inset-0 opacity-60" style={{ background: `radial-gradient(circle at 50% 45%, ${view.glow}, transparent 68%)` }} />
-                  <div className="relative"><VariantEmblem kind={view.icon} color={view.accent} /></div>
+                  <img src={view.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-110" /><span className="absolute inset-0 bg-gradient-to-t from-[#030811]/80 via-black/10 to-black/20" />
+                  <div className="relative drop-shadow-[0_3px_12px_rgba(0,0,0,.9)]"><VariantEmblem kind={view.icon} color={view.accent} /></div>
                   <span className="absolute bottom-2 right-2 font-cinzel text-[7px] tracking-[.2em]" style={{ color: view.accent }}>0{index + 1}</span>
                 </div>
 
@@ -127,14 +131,14 @@ export function GameVariantsModal({
                     {active && <span className="rounded-full border border-[#e4c783]/50 bg-[#e4c783]/10 px-2 py-0.5 font-cinzel text-[6px] font-bold tracking-wider text-[#f3dca7]">ACTIVE</span>}
                   </div>
                   <h3 className="mt-1 font-cinzel text-[13px] font-black leading-tight text-[#f5ead5] sm:mt-2 sm:text-sm">{variant.name}</h3>
-                  <p className="mt-1 text-[10px] leading-relaxed text-[#9eabba] sm:min-h-[58px] sm:text-[11px]">{view.shortDescription}</p>
+                  
 
                   <div className="mt-2 flex flex-wrap gap-1.5 sm:mt-3">
                     <span className="rounded-md border px-2 py-1 font-cinzel text-[7px] font-bold" style={{ borderColor: view.accent + '45', color: view.accent, background: view.glow }}>{variant.checkersPerPlayer} CHECKERS</span>
                     <span className="rounded-md border border-white/10 bg-white/[.04] px-2 py-1 font-cinzel text-[7px] font-bold text-[#aab5c2]">{view.pace}</span>
                   </div>
 
-                  <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[8px] text-[#778596] sm:mt-auto sm:pt-4">
+                  <div className="mt-2 hidden flex-wrap gap-x-2 gap-y-1 text-[8px] text-[#778596] sm:mt-auto sm:pt-4">
                     <span>{variant.allowHitting ? 'Hitting' : 'No hitting'}</span>
                     <span className="text-[#465466]">•</span>
                     <span>{variant.allowDoublingCube ? 'Doubling cube' : 'No cube'}</span>
