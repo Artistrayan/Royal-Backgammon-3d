@@ -11,7 +11,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import palaceNightStageBg from '../assets/images/royal_palace_night_stage_1792268375096.jpg';
+import palaceNightStageBg from '../assets/images/card_tournaments_silver_lion_sun_1792320310950.jpg';
 import {
   TournamentState,
   TournamentTierId,
@@ -120,8 +120,8 @@ export function TournamentLobbyModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#030811]/96 p-0 backdrop-blur-xl animate-fade-in sm:p-3">
-      <img src={palaceNightStageBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,7,16,.48),rgba(2,7,16,.88)_48%,#02050b)]" />
+      <img src={palaceNightStageBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,7,16,.28),rgba(2,7,16,.78)_48%,#02050b)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(49,204,202,.20),transparent_58%)]" />
 
       <section className="relative flex h-[100dvh] w-full max-w-[1080px] flex-col overflow-hidden border-0 bg-[#07111d]/92 text-[#f4ead4] shadow-[0_25px_90px_rgba(0,0,0,.8)] sm:h-[min(92dvh,860px)] sm:rounded-[28px] sm:border sm:border-[#5ddbd2]/35">
@@ -147,7 +147,7 @@ export function TournamentLobbyModal({
         </header>
 
         <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-5 pt-3 sm:px-6 sm:pt-5">
-          <section className="relative mb-3 overflow-hidden rounded-[20px] border border-[#5ddbd2]/35 bg-[linear-gradient(112deg,rgba(10,43,52,.97),rgba(10,24,39,.98)_48%,rgba(4,11,22,.99))] p-3 shadow-[0_18px_45px_rgba(0,0,0,.5),inset_0_1px_0_rgba(160,255,248,.12)] sm:p-6">
+          <section className="relative mb-3 overflow-hidden rounded-[24px] border border-[#5ddbd2]/45 bg-[linear-gradient(112deg,rgba(10,43,52,.82),rgba(10,24,39,.88)_48%,rgba(4,11,22,.95))] p-3 shadow-[0_18px_45px_rgba(0,0,0,.5),inset_0_1px_0_rgba(160,255,248,.12)] sm:p-6">
             <div className="pointer-events-none absolute -right-8 -top-16 h-52 w-52 rounded-full border border-[#e4c783]/10 shadow-[0_0_0_18px_rgba(228,199,131,.025),0_0_0_38px_rgba(228,199,131,.02)]" />
             <div className="relative grid grid-cols-1 items-center gap-4 sm:grid-cols-[1fr_auto]">
               <div>
@@ -161,7 +161,7 @@ export function TournamentLobbyModal({
                   <span className="rounded-full border border-[#c9a45f]/35 bg-black/25 px-3 py-1 font-cinzel text-[8px] text-[#e8d3a6]">CRAWFORD</span>
                 </div>
               </div>
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-[#73e8df]/50 bg-[radial-gradient(circle_at_35%_25%,#278f91,#16404a_48%,#10131b_76%)] shadow-[0_0_0_7px_rgba(76,220,211,.07),0_0_42px_rgba(76,220,211,.22),inset_0_2px_8px_rgba(190,255,250,.22)] sm:mr-5 sm:h-28 sm:w-28">
+              <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-[#73e8df]/50 bg-[radial-gradient(circle_at_35%_25%,#278f91,#16404a_48%,#10131b_76%)] shadow-[0_0_0_7px_rgba(76,220,211,.07),0_0_42px_rgba(76,220,211,.22),inset_0_2px_8px_rgba(190,255,250,.22)] sm:mr-5 sm:h-28 sm:w-28">
                 <div className="flex h-[78%] w-[78%] items-center justify-center rounded-full border border-[#f5dfaa]/40 bg-[radial-gradient(circle,#1d6870,#101923_72%)]">
                   <RoyalCrownIcon className="h-14 w-14 text-[#b9fff8] drop-shadow-[0_0_16px_rgba(245,213,143,.65)] sm:h-16 sm:w-16" />
                 </div>
