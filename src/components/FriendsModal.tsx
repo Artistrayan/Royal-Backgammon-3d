@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import palaceNightStageBg from '../assets/images/royal_palace_night_stage_1792268375096.jpg';
+import palaceNightStageBg from '../assets/images/card_friends_emerald_lion_sun_1792320329436.jpg';
 import { OnlineUser, FriendRequest } from '../network/multiplayerTypes';
 import { RoyalCrownIcon } from './RoyalIcons';
 
@@ -53,8 +53,8 @@ export function FriendsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-stretch justify-center p-0 bg-[#020611]/55 sm:items-center sm:p-4 backdrop-blur-[2px] animate-fade-in">
-      <img src={palaceNightStageBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85" />
-      <div className="pointer-events-none absolute inset-0 bg-[#020611]/45" />
+      <img src={palaceNightStageBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-65" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,17,.24),rgba(2,6,17,.9))]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(203,161,75,.18),transparent_55%)]" />
       <div className="relative flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col rounded-none border-0 bg-[linear-gradient(180deg,rgba(8,17,31,.78),rgba(3,8,18,.58))] p-4 text-[#e8dfd0] shadow-[0_24px_90px_rgba(0,0,0,.55)] backdrop-blur-md overflow-hidden sm:h-[min(94dvh,920px)] sm:max-h-[94dvh] sm:max-w-[min(96vw,760px)] sm:rounded-[26px] sm:border sm:border-[#d7b66d]/55 sm:p-5">
         {/* Header */}
@@ -62,7 +62,7 @@ export function FriendsModal({
           <div className="flex items-center gap-2">
             <RoyalCrownIcon className="w-4 h-3.5 text-[#c8a668]" />
             <div>
-              <h2 className="font-cinzel text-[11px] font-semibold tracking-[0.18em] text-[#f5dca8] uppercase">
+              <h2 className="font-cinzel text-[12px] font-semibold tracking-[0.16em] text-[#f5dca8] uppercase">
                 ONLINE FRIENDS & CHALLENGES
               </h2>
               <p className="font-cormorant text-[10px] text-[#a39e93]">
@@ -123,8 +123,8 @@ export function FriendsModal({
         <div className="flex-1 overflow-y-auto min-h-[180px] max-h-none pr-1">
           {/* TAB 1: FRIENDS LIST */}
           {activeTab === 'friends' && (
-            <div className="space-y-2">
-              <div className="rounded border border-[#c8a668]/35 bg-[#060d18]/80 p-2.5">
+            <div className="space-y-3">
+              <div className="rounded-2xl border border-[#c8a668]/35 bg-[#060d18]/85 p-3">
                 <label htmlFor="friend-challenge-amount" className="block font-cinzel text-[8.5px] tracking-wider text-[#f5dca8] mb-1.5">
                   MATCH AMOUNT (USDT) • 0 = FREE
                 </label>
