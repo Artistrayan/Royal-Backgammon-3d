@@ -1,5 +1,11 @@
 import React, { useRef, useState } from 'react';
 import palaceNightStageBg from '../assets/images/royal_palace_night_stage_1792268375096.jpg';
+import playCardImage from '../assets/images/card_play_gold_lion_sun_1792320293012.jpg';
+import practiceCardImage from '../assets/images/card_practice_sapphire_lion_sun_1792325802477.jpg';
+import tournamentCardImage from '../assets/images/card_tournaments_silver_lion_sun_1792320310950.jpg';
+import friendsCardImage from '../assets/images/card_friends_emerald_lion_sun_1792320329436.jpg';
+import specialCardImage from '../assets/images/card_special_ruby_lion_sun_1792325826121.jpg';
+import boardCardImage from '../assets/images/board_open_exact_walnut_lion_sun_1792324299531.jpg';
 import { royalSound } from '../libgdx/Gdx3DEngine';
 import { triggerTelegramHaptic } from '../telegram/telegramMiniApp';
 
@@ -127,12 +133,12 @@ export function RoyalBackgammonHomeLobby({
             </div>
             {(() => {
               const cards = [
-                { icon: '⚔', title: 'ONLINE 1 VS 1', detail: 'Find a real opponent and play online.', action: onPlayOneOnOne, tone: 'blue' },
-                { icon: '♟', title: 'PRACTICE WITH AI', detail: 'Five AI levels, from beginner to grandmaster.', action: onOpenPractice, tone: 'gold' },
-                { icon: '🏆', title: 'TOURNAMENTS', detail: 'Enter competitions and follow the rankings.', action: onOpenTournaments, tone: 'green' },
-                { icon: '♧', title: 'PLAY WITH A FRIEND', detail: 'Invite a friend to a private match.', action: onOpenFriends, tone: 'blue' },
-                { icon: '✦', title: 'GAME VARIANTS', detail: 'Standard, Narde and Hypergammon rules.', action: onOpenVariants, tone: 'gold' },
-                { icon: '◎', title: 'LEARN THE GAME', detail: 'Rules, legal moves and winning strategy.', action: onOpenTutorial, tone: 'green' },
+                { title: 'ONLINE MATCH', image: playCardImage, action: onPlayOneOnOne, tone: 'gold' },
+                { title: 'PRACTICE', image: practiceCardImage, action: onOpenPractice, tone: 'blue' },
+                { title: 'TOURNAMENTS', image: tournamentCardImage, action: onOpenTournaments, tone: 'silver' },
+                { title: 'FRIENDS', image: friendsCardImage, action: onOpenFriends, tone: 'green' },
+                { title: 'SPECIAL MODES', image: specialCardImage, action: onOpenVariants, tone: 'ruby' },
+                { title: 'HOW TO PLAY', image: boardCardImage, action: onOpenTutorial, tone: 'wood' },
               ];
               const move = (direction: number) => setActiveMenuIndex(current => (current + direction + cards.length) % cards.length);
               const swipeStart = (event: React.TouchEvent<HTMLDivElement>) => { touchStartX.current = event.changedTouches[0]?.clientX ?? null; };
@@ -143,43 +149,45 @@ export function RoyalBackgammonHomeLobby({
                 touchStartX.current = null;
               };
               return (
-                <div className="relative mx-auto flex w-full max-w-[760px] flex-col items-center">
-                  <div className="relative h-[330px] w-full touch-pan-y select-none sm:h-[390px]"
+                <div className="relative mx-auto flex w-full max-w-[900px] flex-col items-center">
+                  <div className="relative h-[min(58dvh,470px)] min-h-[310px] w-full touch-pan-y select-none [perspective:1400px] sm:min-h-[390px]"
                     onTouchStart={swipeStart} onTouchEnd={swipeEnd}
                     onWheel={event => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) move(event.deltaX > 0 ? 1 : -1); }}>
                     {cards.map((card, index) => {
                       let offset = (index - activeMenuIndex + cards.length) % cards.length;
                       if (offset > cards.length / 2) offset -= cards.length;
                       const visible = Math.abs(offset) <= 2;
-                      const tone = card.tone === 'blue' ? 'from-[#15344b] via-[#0d2234] to-[#07111e] border-sky-200/30' : card.tone === 'green' ? 'from-[#174033] via-[#102b27] to-[#071713] border-emerald-200/30' : 'from-[#59431f] via-[#2b2418] to-[#100f0b] border-[#e6c77f]/45';
+                      const border = card.tone === 'blue' ? 'border-sky-200/45' : card.tone === 'green' ? 'border-emerald-200/45' : card.tone === 'ruby' ? 'border-rose-200/45' : 'border-[#e6c77f]/55';
                       return (
                         <button key={card.title} type="button" aria-label={card.title}
                           aria-current={offset === 0 ? 'true' : undefined}
                           onClick={() => offset === 0 ? run(card.action) : setActiveMenuIndex(index)}
-                          className={`absolute left-1/2 top-1/2 flex h-[255px] w-[min(70vw,300px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center overflow-hidden rounded-[28px] border bg-gradient-to-br p-6 text-center shadow-[0_28px_65px_rgba(0,0,0,.58),inset_0_1px_0_rgba(255,255,255,.16)] transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] sm:h-[300px] sm:w-[340px] ${tone} ${visible ? 'pointer-events-auto' : 'pointer-events-none'}`}
+                          className={`absolute left-1/2 top-1/2 h-[min(49dvh,390px)] min-h-[270px] w-[min(76vw,350px)] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[30px] border ${border} bg-[#07111b] text-left shadow-[0_35px_85px_rgba(0,0,0,.72),inset_0_1px_0_rgba(255,255,255,.2)] transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] sm:w-[390px] ${visible ? 'pointer-events-auto' : 'pointer-events-none'}`}
                           style={{
-                            transform: `translate(-50%, -50%) translateX(${offset * 61}%) translateZ(${offset === 0 ? 0 : -115}px) rotateY(${offset * -27}deg) scale(${offset === 0 ? 1 : Math.max(.72, 1 - Math.abs(offset) * .13)})`,
-                            opacity: visible ? (offset === 0 ? 1 : .58) : 0,
+                            transform: `translate(-50%, -50%) translateX(${offset * 61}%) translateZ(${offset === 0 ? 0 : -155}px) rotateY(${offset * -28}deg) scale(${offset === 0 ? 1 : Math.max(.7, 1 - Math.abs(offset) * .14)})`,
+                            opacity: visible ? (offset === 0 ? 1 : .52) : 0,
                             zIndex: 10 - Math.abs(offset),
-                            filter: offset === 0 ? 'brightness(1.08)' : 'brightness(.68) saturate(.8)',
+                            filter: offset === 0 ? 'brightness(1.05)' : 'brightness(.58) saturate(.72)',
                           }}>
-                          <span className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-                          <span className="mb-7 flex h-[76px] w-[76px] items-center justify-center rounded-[22px] border border-white/20 bg-black/25 text-5xl shadow-[inset_0_2px_8px_rgba(255,255,255,.08),0_12px_25px_rgba(0,0,0,.3)]">{card.icon}</span>
-                          <span className="text-[17px] font-black tracking-[.09em] text-[#fff0ce] sm:text-lg">{card.title}</span>
-                          <span className="mt-3 max-w-[230px] text-xs leading-relaxed text-slate-300">{card.detail}</span>
-                          <span className="mt-6 rounded-full border border-[#e6c77f]/35 bg-black/20 px-4 py-1.5 text-[10px] font-bold tracking-[.2em] text-[#f1d18a]">{offset === 0 ? 'SELECT · OPEN' : 'TAP TO SELECT'}</span>
+                          <img src={card.image} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover object-center" />
+                          <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,7,13,.03)_10%,rgba(2,7,13,.05)_40%,rgba(2,7,13,.92)_100%)]" />
+                          <span className="absolute inset-3 rounded-[22px] border border-white/20 shadow-[inset_0_0_30px_rgba(255,255,255,.07)]" />
+                          <span className="absolute left-7 top-7 rounded-full border border-white/25 bg-black/35 px-3 py-1 font-cinzel text-[8px] font-bold tracking-[.28em] text-white/85 backdrop-blur-md">ROYAL CLUB</span>
+                          <span className="absolute bottom-8 left-7 right-7 flex items-end justify-between gap-3">
+                            <span className="font-cinzel text-xl font-black tracking-[.12em] text-[#fff3d4] drop-shadow-[0_3px_12px_rgba(0,0,0,.85)] sm:text-2xl">{card.title}</span>
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#f2d89e]/70 bg-[#b58a43]/90 text-2xl text-[#1a1207] shadow-[0_6px_22px_rgba(0,0,0,.45)]">{offset === 0 ? '↗' : '›'}</span>
+                          </span>
                         </button>
                       );
                     })}
                   </div>
                   <div className="mt-1 flex items-center justify-center gap-5">
-                    <button type="button" onClick={() => move(-1)} aria-label="Previous section" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-2xl text-[#f1d18a] shadow-lg">‹</button>
+                    <button type="button" onClick={() => move(-1)} aria-label="Previous section" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/35 text-2xl text-[#f1d18a] shadow-lg backdrop-blur-md">‹</button>
                     <div className="flex items-center gap-2">
-                      {cards.map((card, index) => <button key={card.title} type="button" onClick={() => setActiveMenuIndex(index)} aria-label={`Go to ${card.title}`} className={`h-1.5 rounded-full transition-all ${index === activeMenuIndex ? 'w-7 bg-[#e6c77f]' : 'w-1.5 bg-white/25'}`} />)}
+                      {cards.map((card, index) => <button key={card.title} type="button" onClick={() => setActiveMenuIndex(index)} aria-label={`Go to ${card.title}`} className={`h-1.5 rounded-full transition-all ${index === activeMenuIndex ? 'w-8 bg-[#e6c77f]' : 'w-1.5 bg-white/30'}`} />)}
                     </div>
-                    <button type="button" onClick={() => move(1)} aria-label="Next section" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-2xl text-[#f1d18a] shadow-lg">›</button>
+                    <button type="button" onClick={() => move(1)} aria-label="Next section" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/35 text-2xl text-[#f1d18a] shadow-lg backdrop-blur-md">›</button>
                   </div>
-                  <p className="mt-3 text-[10px] tracking-wide text-slate-500">SWIPE LEFT OR RIGHT TO EXPLORE</p>
                 </div>
               );
             })()}
