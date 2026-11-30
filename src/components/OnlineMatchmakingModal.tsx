@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import palaceNightStageBg from '../assets/images/royal_palace_night_stage_1792268375096.jpg';
+import palaceNightStageBg from '../assets/images/card_play_gold_lion_sun_1792320293012.jpg';
 import { OnlineTier, OnlineUser } from '../network/multiplayerTypes';
 import { RoyalCrownIcon } from './RoyalIcons';
 
@@ -45,13 +45,13 @@ export function OnlineMatchmakingModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#020611] animate-fade-in">
-      <img src={palaceNightStageBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,7,17,.48)_0%,rgba(2,7,17,.30)_42%,rgba(2,7,17,.88)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(220,177,91,.22),transparent_52%)]" />
+      <img src={palaceNightStageBg} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-80" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,7,17,.25)_0%,rgba(2,7,17,.48)_42%,rgba(2,7,17,.96)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(220,177,91,.28),transparent_52%)]" />
       <section className="relative flex h-[100dvh] w-full max-w-[760px] flex-col justify-center px-4 py-7 text-[#eee2c7] sm:h-[min(94dvh,820px)] sm:rounded-[28px] sm:border sm:border-[#d7b66d]/55 sm:bg-[#07101f]/45 sm:p-7 sm:backdrop-blur-md">
         <header className="mb-7 flex flex-col items-center text-center">
           <RoyalCrownIcon className="mb-2 h-7 w-8 text-[#e0bf79] drop-shadow-[0_0_12px_rgba(220,177,91,.55)]" />
-          <h2 className="font-cinzel text-[17px] font-semibold tracking-[0.19em] text-[#f7e2b4] uppercase drop-shadow-lg">
+          <h2 className="font-cinzel text-[19px] font-black tracking-[0.14em] text-[#f7e2b4] uppercase drop-shadow-lg">
             {matchedOpponent ? 'OPPONENT MATCHED' : tier ? tier.name : mode === 'quick_seat' ? 'QUICK SEAT' : 'ONLINE MATCHMAKING'}
           </h2>
           <p className="mt-1 font-cormorant text-[14px] text-[#e0d1b0]">
