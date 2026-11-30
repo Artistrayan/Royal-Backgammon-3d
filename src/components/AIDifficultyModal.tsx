@@ -3,6 +3,10 @@
  * Preserves the existing difficulty IDs and AI engine integration.
  */
 import React from 'react';
+import practiceArt from '../assets/images/card_practice_sapphire_lion_sun_1792325802477.jpg';
+import boardArt from '../assets/images/board_open_exact_walnut_lion_sun_1792324299531.jpg';
+import checkersArt from '../assets/images/checkers_gold_silver_lion_1791747212473.jpg';
+import diceArt from '../assets/images/dice_royal_collection_set_1791747679078.jpg';
 import palaceNightStageBg from '../assets/images/royal_palace_night_stage_1792268375096.jpg';
 import { AIDifficulty, AI_DIFFICULTY_PROFILES } from '../engine/aiPersonalityEngine';
 
@@ -13,12 +17,12 @@ interface AIDifficultyModalProps {
   onSelectDifficulty: (difficulty: AIDifficulty) => void;
 }
 
-const LEVELS: Array<{ id: AIDifficulty; rank: string; title: string; summary: string; accent: string; glow: string; mark: string; skill: number }> = [
-  { id: 'beginner', rank: '01', title: 'Beginner', summary: 'A relaxed table to learn the flow of the game.', accent: '#77b9ff', glow: 'rgba(71,153,255,.16)', mark: 'I', skill: 22 },
-  { id: 'novice', rank: '02', title: 'Novice', summary: 'Build confidence against a developing opponent.', accent: '#63d4c2', glow: 'rgba(60,211,187,.14)', mark: 'II', skill: 42 },
-  { id: 'intermediate', rank: '03', title: 'Club Player', summary: 'Test your timing, structure and tactical choices.', accent: '#e8bd70', glow: 'rgba(232,189,112,.15)', mark: 'III', skill: 68 },
-  { id: 'advanced', rank: '04', title: 'Advanced', summary: 'Practice stronger positional and tactical decisions.', accent: '#60a5fa', glow: 'rgba(96,165,250,.16)', mark: 'IV', skill: 84 },
-  { id: 'grandmaster', rank: '05', title: 'Royal Grandmaster', summary: 'Face the strongest strategic challenge.', accent: '#d6a4ff', glow: 'rgba(194,130,255,.16)', mark: 'V', skill: 98 },
+const LEVELS: Array<{ id: AIDifficulty; rank: string; title: string; summary: string; accent: string; glow: string; mark: string; skill: number; image: string }> = [
+  { id: 'beginner', rank: '01', title: 'Beginner', summary: 'A relaxed table to learn the flow of the game.', accent: '#77b9ff', glow: 'rgba(71,153,255,.16)', mark: 'I', skill: 22, image: practiceArt },
+  { id: 'novice', rank: '02', title: 'Novice', summary: 'Build confidence against a developing opponent.', accent: '#63d4c2', glow: 'rgba(60,211,187,.14)', mark: 'II', skill: 42, image: checkersArt },
+  { id: 'intermediate', rank: '03', title: 'Club Player', summary: 'Test your timing, structure and tactical choices.', accent: '#e8bd70', glow: 'rgba(232,189,112,.15)', mark: 'III', skill: 68, image: boardArt },
+  { id: 'advanced', rank: '04', title: 'Advanced', summary: 'Practice stronger positional and tactical decisions.', accent: '#60a5fa', glow: 'rgba(96,165,250,.16)', mark: 'IV', skill: 84, image: diceArt },
+  { id: 'grandmaster', rank: '05', title: 'Royal Grandmaster', summary: 'Face the strongest strategic challenge.', accent: '#d6a4ff', glow: 'rgba(194,130,255,.16)', mark: 'V', skill: 98, image: practiceArt },
 ];
 
 export function AIDifficultyModal({ isOpen, onClose, selectedDifficulty, onSelectDifficulty }: AIDifficultyModalProps) {
@@ -47,33 +51,33 @@ export function AIDifficultyModal({ isOpen, onClose, selectedDifficulty, onSelec
           </div>
         </header>
         <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-5 pt-1 sm:px-7">
-          <div className="mb-3 flex items-center justify-between"><span className="font-cinzel text-[8px] font-bold tracking-[.22em] text-[#8192a8]">SELECT SKILL LEVEL</span><span className="text-[9px] text-[#667b94]">5 AI profiles</span></div>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
+          <div className="mb-3 flex items-center justify-between"><span className="font-cinzel text-[8px] font-bold tracking-[.22em] text-[#8192a8]">CHOOSE YOUR RIVAL</span><span className="text-[9px] text-[#667b94]">5 LEVELS</span></div>
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
             {LEVELS.map((level) => {
               const profile = AI_DIFFICULTY_PROFILES[level.id];
               const active = selectedDifficulty === level.id;
               return (
                 <button key={level.id} type="button" aria-pressed={active} onClick={() => { onSelectDifficulty(level.id); onClose(); }}
-                  className={`group relative min-h-[132px] overflow-hidden rounded-[19px] border p-3.5 text-left transition-all duration-200 sm:min-h-[164px] sm:p-4 ${active ? 'border-[#e6c987]/80 bg-[linear-gradient(135deg,rgba(62,58,43,.58),rgba(13,29,47,.96)_70%)] shadow-[0_0_0_1px_rgba(230,201,135,.16),0_12px_30px_rgba(0,0,0,.24)]' : 'border-white/[.09] bg-[linear-gradient(145deg,rgba(22,39,59,.84),rgba(7,17,30,.96))] hover:border-white/20'}`}>
-                  <div className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full blur-3xl" style={{ background: level.glow }} />
+                  className={`group relative flex min-h-[190px] flex-col justify-end overflow-hidden rounded-[20px] border p-3 text-left transition-all duration-300 sm:min-h-[240px] sm:p-4 ${active ? 'border-[#e6c987] shadow-[0_0_0_2px_rgba(230,201,135,.24),0_18px_42px_rgba(0,0,0,.48)]' : 'border-white/15 hover:border-white/35'}`}>
+                  <img src={level.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /><span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,8,15,.05)_0%,rgba(3,8,15,.22)_34%,rgba(3,8,15,.96)_100%)]" /><span className="absolute inset-2 rounded-[14px] border border-white/15" />
                   <div className="relative flex items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border bg-black/20 font-cinzel text-sm font-bold" style={{ color: level.accent, borderColor: level.accent + '55', boxShadow: `inset 0 0 20px ${level.glow}` }}>{level.mark}</div>
-                      <div className="min-w-0"><div className="font-cinzel text-[7px] font-bold tracking-[.22em]" style={{ color: level.accent }}>LEVEL {level.rank}</div><h3 className="mt-1 truncate font-cinzel text-[12px] font-bold tracking-[.06em] text-[#f4ead8] sm:text-[13px]">{level.title}</h3></div>
+                      <div className="min-w-0"><div className="font-cinzel text-[7px] font-bold tracking-[.22em]" style={{ color: level.accent }}>LEVEL {level.rank}</div><h3 className="mt-1 truncate font-cinzel text-[12px] font-bold tracking-[.06em] text-[#fff3d8] drop-shadow sm:text-[13px]">{level.title}</h3></div>
                     </div>
                     <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] ${active ? 'border-[#e6c987]/70 bg-[#e6c987]/15 text-[#f5dca8]' : 'border-white/10 text-[#74869c]'}`}>{active ? '✓' : '＋'}</span>
                   </div>
-                  <p className="relative mt-3 min-h-[28px] text-[10px] leading-relaxed text-[#a9b6c5]">{level.summary}</p>
+                  
                   <div className="relative mt-3 flex items-center justify-between gap-2">
                     <div className="flex min-w-0 flex-1 items-center gap-2"><div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full" style={{ width: `${level.skill}%`, background: level.accent }} /></div><span className="font-cinzel text-[7px] font-bold tabular-nums" style={{ color: level.accent }}>{level.skill}/100</span></div>
-                    <span className="shrink-0 font-cinzel text-[7px] tracking-wider text-[#7f91a7]">{profile.errorRate} ERROR</span>
+                    <span className="shrink-0 font-cinzel text-[7px] tracking-wider text-white/75">{profile.errorRate} ERROR</span>
                   </div>
                 </button>
               );
             })}
           </div>
           <div className="mt-4 flex items-center justify-between rounded-xl border border-white/[.07] bg-black/15 px-3.5 py-3">
-            <div><p className="font-cinzel text-[8px] font-bold tracking-[.16em] text-[#cdb783]">CURRENT OPPONENT</p><p className="mt-1 text-[10px] text-[#8fa0b4]">{AI_DIFFICULTY_PROFILES[selectedDifficulty].name} · {AI_DIFFICULTY_PROFILES[selectedDifficulty].moveDelayMs} ms move pace</p></div>
+            <div><p className="font-cinzel text-[8px] font-bold tracking-[.16em] text-[#cdb783]">SELECTED RIVAL</p><p className="mt-1 text-[10px] text-[#8fa0b4]">{AI_DIFFICULTY_PROFILES[selectedDifficulty].name} · {AI_DIFFICULTY_PROFILES[selectedDifficulty].moveDelayMs} ms move pace</p></div>
             <span className="rounded-lg border border-[#d7b66d]/25 bg-[#d7b66d]/[.07] px-2.5 py-1.5 font-cinzel text-[7px] font-bold tracking-wider text-[#e2c78f]">READY</span>
           </div>
         </main>
