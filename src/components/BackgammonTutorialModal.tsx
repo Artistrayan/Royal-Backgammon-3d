@@ -1,4 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
+import boardArt from '../assets/images/board_open_exact_walnut_lion_sun_1792324299531.jpg';
+import checkersArt from '../assets/images/checkers_gold_silver_lion_1791747212473.jpg';
+import diceArt from '../assets/images/dice_royal_collection_set_1791747679078.jpg';
 
 interface BackgammonTutorialModalProps {
   isOpen: boolean;
@@ -15,24 +18,32 @@ const lessons = [
 ];
 
 export function BackgammonTutorialModal({ isOpen, onClose }: BackgammonTutorialModalProps) {
+  const [activeLesson, setActiveLesson] = useState(0);
   if (!isOpen) return null;
+  const lesson = lessons[activeLesson];
+  const visual = activeLesson === 1 ? diceArt : activeLesson === 2 || activeLesson === 3 ? checkersArt : boardArt;
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#020711]/95 p-0 backdrop-blur-xl sm:p-4">
       <section role="dialog" aria-modal="true" aria-labelledby="tutorial-title" className="flex h-[100dvh] w-full max-w-2xl flex-col overflow-hidden border border-white/10 bg-[#081522] text-[#f5ead4] shadow-2xl sm:h-[min(90dvh,820px)] sm:rounded-3xl">
         <header className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 pb-4 pt-[max(16px,env(safe-area-inset-top))] sm:px-7 sm:pt-6">
-          <div><p className="text-[9px] font-bold tracking-[.3em] text-[#d7b66d]">ROYAL TRAINING</p><h2 id="tutorial-title" className="mt-1 text-xl font-black tracking-wide">BACKGAMMON GUIDE</h2><p className="mt-1 text-xs text-slate-400">Learn the rules one step at a time</p></div>
+          <div><p className="text-[9px] font-bold tracking-[.3em] text-[#d7b66d]">ROYAL TRAINING</p><h2 id="tutorial-title" className="mt-1 text-xl font-black tracking-wide">TRAINING TABLE</h2><p className="mt-1 text-xs text-slate-400"></p></div>
           <button type="button" onClick={onClose} aria-label="Close tutorial" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-xl text-slate-300">×</button>
         </header>
-        <main className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 sm:p-6">
-          {lessons.map(lesson => (
-            <article key={lesson.number} className="flex gap-3 rounded-2xl border border-white/10 bg-[#0d1d2b] p-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#d7b66d]/30 bg-[#d7b66d]/10 text-xs font-bold text-[#f0d18b]">{lesson.number}</span>
-              <div><h3 className="text-sm font-bold text-[#f7e9cb]">{lesson.title}</h3><p className="mt-1 text-xs leading-relaxed text-slate-400">{lesson.body}</p></div>
-            </article>
-          ))}
-          <div className="rounded-2xl border border-sky-300/15 bg-sky-300/5 p-4"><h3 className="text-sm font-bold text-sky-100">Practice tip</h3><p className="mt-1 text-xs leading-relaxed text-slate-400">Start with the Beginner AI level and focus on legal moves, protecting single checkers and entering from the bar.</p></div>
+        <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 sm:p-6">
+          <div className="relative min-h-[220px] flex-1 overflow-hidden rounded-[24px] border border-[#d7b66d]/35 bg-[#07111b] shadow-[0_20px_50px_rgba(0,0,0,.45)]">
+            <img src={visual} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <span className="absolute inset-0 bg-gradient-to-t from-[#030914] via-[#030914]/25 to-transparent" />
+            <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/40 px-3 py-1 font-cinzel text-[9px] tracking-[.2em] text-white/85">LESSON {lesson.number} / 06</span>
+            <div className="absolute bottom-5 left-5 right-5"><h3 className="font-cinzel text-xl font-black text-[#fff0ce]">{lesson.title}</h3><p className="mt-2 max-w-xl text-sm leading-relaxed text-white/85">{lesson.body}</p></div>
+          </div>
+          <div className="flex items-center justify-center gap-2">
+            {lessons.map((item, index) => <button key={item.number} type="button" onClick={() => setActiveLesson(index)} aria-label={`Lesson ${index + 1}`} className={`h-2.5 rounded-full transition-all ${index === activeLesson ? 'w-8 bg-[#e6c77f]' : 'w-2.5 bg-white/25'}`} />)}
+          </div>
         </main>
-        <footer className="shrink-0 border-t border-white/10 p-4"><button type="button" onClick={onClose} className="min-h-11 w-full rounded-xl bg-[#c49a4b] px-4 py-3 text-sm font-bold text-[#171006]">Continue</button></footer>
+        <footer className="flex shrink-0 items-center gap-3 border-t border-white/10 p-4">
+          <button type="button" onClick={() => setActiveLesson(index => Math.max(0, index - 1))} disabled={activeLesson === 0} className="h-11 w-14 rounded-xl border border-white/15 bg-white/5 text-xl text-[#f0d18b] disabled:opacity-30">‹</button>
+          <button type="button" onClick={() => activeLesson === lessons.length - 1 ? onClose() : setActiveLesson(index => index + 1)} className="min-h-11 flex-1 rounded-xl bg-[#c49a4b] px-4 py-3 text-sm font-bold text-[#171006]">{activeLesson === lessons.length - 1 ? 'FINISH' : 'NEXT LESSON'}</button>
+        </footer>
       </section>
     </div>
   );
