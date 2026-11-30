@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import palaceNightStageBg from '../assets/images/royal_palace_night_stage_1792268375096.jpg';
 import { royalSound } from '../libgdx/Gdx3DEngine';
 import { triggerTelegramHaptic } from '../telegram/telegramMiniApp';
@@ -36,6 +36,8 @@ export function RoyalBackgammonHomeLobby({
   onOpenWallet, onOpenStore, onOpenSettings, onOpenSupport,
 }: RoyalBackgammonHomeLobbyProps) {
   const [page, setPage] = useState<LobbyPage>('home');
+  const [activeMenuIndex, setActiveMenuIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
   const displayName = playerName || 'Player';
 
   const run = (action: () => void) => {
@@ -123,14 +125,64 @@ export function RoyalBackgammonHomeLobby({
               </div>
               <span className="ml-auto rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-[10px] text-emerald-200">{onlineCount.toLocaleString('en-US')} online</span>
             </div>
-            <div className="grid grid-cols-1 gap-2.5">
-              {menuItem('⚔','Online 1 vs 1','Find a real opponent and play online.',onPlayOneOnOne,'blue')}
-              {menuItem('♟','Practice with AI','Choose a bot from beginner to grandmaster.',onOpenPractice)}
-              {menuItem('🏆','Tournaments','Join competitions and follow live matches.',onOpenTournaments,'green')}
-              {menuItem('♧','Play with a friend','Find friends or invite someone to a match.',onOpenFriends,'blue')}
-              {menuItem('✦','Game variants','Standard, Narde and Hypergammon rules.',onOpenVariants)}
-              {menuItem('◎','Learn the game','Rules, dice, legal moves and winning strategy.',onOpenTutorial,'green')}
-            </div>
+            {(() => {
+              const cards = [
+                { icon: '⚔', title: 'ONLINE 1 VS 1', detail: 'Find a real opponent and play online.', action: onPlayOneOnOne, tone: 'blue' },
+                { icon: '♟', title: 'PRACTICE WITH AI', detail: 'Five AI levels, from beginner to grandmaster.', action: onOpenPractice, tone: 'gold' },
+                { icon: '🏆', title: 'TOURNAMENTS', detail: 'Enter competitions and follow the rankings.', action: onOpenTournaments, tone: 'green' },
+                { icon: '♧', title: 'PLAY WITH A FRIEND', detail: 'Invite a friend to a private match.', action: onOpenFriends, tone: 'blue' },
+                { icon: '✦', title: 'GAME VARIANTS', detail: 'Standard, Narde and Hypergammon rules.', action: onOpenVariants, tone: 'gold' },
+                { icon: '◎', title: 'LEARN THE GAME', detail: 'Rules, legal moves and winning strategy.', action: onOpenTutorial, tone: 'green' },
+              ];
+              const move = (direction: number) => setActiveMenuIndex(current => (current + direction + cards.length) % cards.length);
+              const swipeStart = (event: React.TouchEvent<HTMLDivElement>) => { touchStartX.current = event.changedTouches[0]?.clientX ?? null; };
+              const swipeEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+                if (touchStartX.current === null) return;
+                const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+                if (Math.abs(delta) > 35) move(delta < 0 ? 1 : -1);
+                touchStartX.current = null;
+              };
+              return (
+                <div className="relative mx-auto flex w-full max-w-[760px] flex-col items-center">
+                  <div className="relative h-[330px] w-full touch-pan-y select-none sm:h-[390px]"
+                    onTouchStart={swipeStart} onTouchEnd={swipeEnd}
+                    onWheel={event => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) move(event.deltaX > 0 ? 1 : -1); }}>
+                    {cards.map((card, index) => {
+                      let offset = (index - activeMenuIndex + cards.length) % cards.length;
+                      if (offset > cards.length / 2) offset -= cards.length;
+                      const visible = Math.abs(offset) <= 2;
+                      const tone = card.tone === 'blue' ? 'from-[#15344b] via-[#0d2234] to-[#07111e] border-sky-200/30' : card.tone === 'green' ? 'from-[#174033] via-[#102b27] to-[#071713] border-emerald-200/30' : 'from-[#59431f] via-[#2b2418] to-[#100f0b] border-[#e6c77f]/45';
+                      return (
+                        <button key={card.title} type="button" aria-label={card.title}
+                          aria-current={offset === 0 ? 'true' : undefined}
+                          onClick={() => offset === 0 ? run(card.action) : setActiveMenuIndex(index)}
+                          className={`absolute left-1/2 top-1/2 flex h-[255px] w-[min(70vw,300px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center overflow-hidden rounded-[28px] border bg-gradient-to-br p-6 text-center shadow-[0_28px_65px_rgba(0,0,0,.58),inset_0_1px_0_rgba(255,255,255,.16)] transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] sm:h-[300px] sm:w-[340px] ${tone} ${visible ? 'pointer-events-auto' : 'pointer-events-none'}`}
+                          style={{
+                            transform: `translate(-50%, -50%) translateX(${offset * 61}%) translateZ(${offset === 0 ? 0 : -115}px) rotateY(${offset * -27}deg) scale(${offset === 0 ? 1 : Math.max(.72, 1 - Math.abs(offset) * .13)})`,
+                            opacity: visible ? (offset === 0 ? 1 : .58) : 0,
+                            zIndex: 10 - Math.abs(offset),
+                            filter: offset === 0 ? 'brightness(1.08)' : 'brightness(.68) saturate(.8)',
+                          }}>
+                          <span className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+                          <span className="mb-7 flex h-[76px] w-[76px] items-center justify-center rounded-[22px] border border-white/20 bg-black/25 text-5xl shadow-[inset_0_2px_8px_rgba(255,255,255,.08),0_12px_25px_rgba(0,0,0,.3)]">{card.icon}</span>
+                          <span className="text-[17px] font-black tracking-[.09em] text-[#fff0ce] sm:text-lg">{card.title}</span>
+                          <span className="mt-3 max-w-[230px] text-xs leading-relaxed text-slate-300">{card.detail}</span>
+                          <span className="mt-6 rounded-full border border-[#e6c77f]/35 bg-black/20 px-4 py-1.5 text-[10px] font-bold tracking-[.2em] text-[#f1d18a]">{offset === 0 ? 'SELECT · OPEN' : 'TAP TO SELECT'}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-1 flex items-center justify-center gap-5">
+                    <button type="button" onClick={() => move(-1)} aria-label="Previous section" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-2xl text-[#f1d18a] shadow-lg">‹</button>
+                    <div className="flex items-center gap-2">
+                      {cards.map((card, index) => <button key={card.title} type="button" onClick={() => setActiveMenuIndex(index)} aria-label={`Go to ${card.title}`} className={`h-1.5 rounded-full transition-all ${index === activeMenuIndex ? 'w-7 bg-[#e6c77f]' : 'w-1.5 bg-white/25'}`} />)}
+                    </div>
+                    <button type="button" onClick={() => move(1)} aria-label="Next section" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-2xl text-[#f1d18a] shadow-lg">›</button>
+                  </div>
+                  <p className="mt-3 text-[10px] tracking-wide text-slate-500">SWIPE LEFT OR RIGHT TO EXPLORE</p>
+                </div>
+              );
+            })()}
             <div className="mt-4 grid grid-cols-2 gap-2">
               <button type="button" onClick={() => run(onLeaderboard)} className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-xs font-semibold text-slate-300">Leaderboard</button>
               <button type="button" onClick={() => run(onOpenSupport)} className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-xs font-semibold text-slate-300">Support</button>
